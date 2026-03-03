@@ -91,11 +91,12 @@ watch(initialStones, (val) => {
     </div>
 
     <div class="w-full flex flex-wrap gap-2 justify-center p-4 bg-gray-50 dark:bg-gray-900 rounded-xl min-h-[120px] max-h-[220px] overflow-y-auto border border-inner border-gray-100 dark:border-gray-800">
-      <div 
+      <img 
         v-for="i in stones" 
         :key="i"
-        class="w-4 h-4 bg-amber-300 border-2 border-amber-500 rounded-full shadow-sm"
-      ></div>
+        src="/Rocky.webp"
+        class="w-8 h-8 object-contain drop-shadow-sm"
+      />
       <div v-if="stones === 0" class="flex items-center text-gray-400 text-xs italic uppercase font-bold">
         Pila vacía
       </div>
