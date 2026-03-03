@@ -94,7 +94,7 @@ watch(initialStones, (val) => {
       <img 
         v-for="i in stones" 
         :key="i"
-        src="/Rocky.webp"
+        src="/Rocky.png"
         class="w-8 h-8 object-contain drop-shadow-sm"
       />
       <div v-if="stones === 0" class="flex items-center text-gray-400 text-xs italic uppercase font-bold">
