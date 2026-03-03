@@ -22,14 +22,24 @@ Club de Algoritmia CUCEI
 
 # ¿Qué es un "Juego"?
 
-En matemáticas y computación, un juego es un modelo de interacción entre agentes racionales.
+En matemáticas, un juego es un modelo de interacción entre agentes racionales. Sin embargo, no todos los juegos son iguales.
 
-Nos enfocamos en **Juegos Combinatorios**:
+### Clasificación General:
+* **Juegos de Azar:** El resultado depende de la probabilidad (Dados, Ruleta).
+* **Juegos de Información Imperfecta:** Hay datos ocultos para los jugadores (Poker, Uno, BAttleships).
+* **Juegos Combinatorios:** El enfoque de hoy.
+
+---
+
+# Juegos Combinatorios
+
+Es una rama específica de la teoría de juegos que estudia juegos con las siguientes propiedades:
 
 * **Dos jugadores** que se alternan.
-* **Información perfecta:** Sin elementos ocultos ni azar.
-* **Sin empates:** Siempre hay un ganador y un perdedor.
-* **Finitos:** El juego siempre termina.
+* **Información perfecta:** No hay elementos ocultos; ambos ven todo el estado.
+* **Sin azar:** No hay dados ni barajas aleatorias.
+* **Finitos:** El juego siempre debe terminar.
+* **Sin empates:**.
 
 ---
 
@@ -38,8 +48,8 @@ Nos enfocamos en **Juegos Combinatorios**:
 ### Juegos Imparciales
 Los movimientos disponibles dependen solo del estado del juego, no de quién sea el turno.
 
-### Juegos Parciales (Partizan)
-Los movimientos disponibles dependen de quién es el jugador (blancas vs negras, X vs O).
+### Juegos Parciales
+Los movimientos disponibles dependen de quién es el jugador.
 
 ---
 layout: center
@@ -54,11 +64,6 @@ class: text-center
 # Caso 1: Ajedrez
 
 <div class="grid grid-cols-2 gap-4">
-<div>
-  <ul>
-    <li>Piezas blancas vs negras.</li>
-  </ul>
-</div>
 
 <v-click>
 <div class="bg-blue-100 p-4 rounded text-blue-900">
@@ -73,11 +78,6 @@ class: text-center
 # Caso 2: El Gato
 
 <div class="grid grid-cols-2 gap-4">
-<div>
-  <ul>
-    <li>X vs O.</li>
-  </ul>
-</div>
 
 <v-click>
 <div class="bg-blue-100 p-4 rounded text-blue-900">
@@ -92,11 +92,6 @@ class: text-center
 # Caso 3: Adivina Quién
 
 <div class="grid grid-cols-2 gap-4">
-<div>
-  <ul>
-    <li>Cartas ocultas.</li>
-  </ul>
-</div>
 
 <v-click>
 <div class="bg-red-100 p-4 rounded text-red-900">
@@ -150,12 +145,12 @@ class: text-center
 
 # Por qué estudiamos los Imparciales
 
-Los juegos parciales suelen resolverse mediante algoritmos de búsqueda (Minimax, Alpha-Beta).
+Los juegos parciales suelen resolverse mediante algoritmos de búsqueda (Minimax, Alpha-Beta, Eurística...).
 
 Los **Juegos Imparciales** tienen una estructura matemática que permite soluciones mucho más eficientes:
-* Se pueden modelar completamente como un Grafo Acíclico Dirigido (DAG).
-* Tienen una solución exacta mediante el Teorema de Sprague-Grundy.
-* Todo juego imparcial es equivalente a una pila de Nim de cierto tamaño.
+* Se pueden modelar completamente como un DAG. ¿Qué es un DAG?
+* Tienen una solución exacta mediante [Censurado].
+* Todo juego imparcial es equivalente a [Censurado].
 
 ---
 layout: two-cols
@@ -163,7 +158,7 @@ layout: two-cols
 
 # Reglas del Modelo Estándar
 
-* **Dos jugadores**.
+* **Dos jugadores** (Pueden ser más).
 * **Información perfecta**.
 * **Juego finito**.
 * **Imparcialidad**.
@@ -171,7 +166,6 @@ layout: two-cols
 ::right::
 
 <div class="mt-20 ml-8">
-  <h3>Juego Normal vs Misère</h3>
   <br>
   <p><b>Juego Normal:</b> El último jugador en mover <b>gana</b>.</p>
   <br>
