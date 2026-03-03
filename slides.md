@@ -279,7 +279,9 @@ Tienes $N$ montones de piedras. En tu turno, tomas cualquier cantidad ($>0$) de 
 Un estado es <span class="text-red-600 font-black italic underline text-2xl">Perdedor (L)</span> si y solo si la <span class="text-primary font-black underline italic">Suma XOR</span> de todos los montones es igual a 0.
 
 <div class="my-10 text-4xl font-mono p-6 rounded-2xl border-2 border-gray-200">
+  
   $p_1 \oplus p_2 \oplus \dots \oplus p_n = 0$
+
 </div>
 
 Si el XOR es distinto de 0, el estado es <span class="text-green-600 font-black italic underline text-2xl">Ganador (W)</span>.
