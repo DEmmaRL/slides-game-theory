@@ -27,9 +27,9 @@ En matemáticas y computación, un juego es un modelo de interacción entre agen
 Nos enfocamos en **Juegos Combinatorios**:
 
 * **Dos jugadores** que se alternan.
-* **Información perfecta:** No hay elementos ocultos ni azar.
-* **Sin empates:** El modelo estándar asume que siempre hay un ganador y un perdedor.
-* **Finitos:** El juego termina en un número determinado de movimientos.
+* **Información perfecta:** Sin elementos ocultos ni azar.
+* **Sin empates:** Siempre hay un ganador y un perdedor.
+* **Finitos:** El juego siempre termina.
 
 ---
 
@@ -37,11 +37,9 @@ Nos enfocamos en **Juegos Combinatorios**:
 
 ### Juegos Imparciales
 Los movimientos disponibles dependen solo del estado del juego, no de quién sea el turno.
-* *Ejemplo:* En un montón de piedras, cualquier jugador puede quitar la misma cantidad.
 
 ### Juegos Parciales (Partizan)
-Los movimientos disponibles dependen de quién es el jugador.
-* *Ejemplo:* En el Ajedrez, un jugador solo mueve blancas y el otro solo negras.
+Los movimientos disponibles dependen de quién es el jugador (blancas vs negras, X vs O).
 
 ---
 layout: center
@@ -58,8 +56,6 @@ class: text-center
 <div class="grid grid-cols-2 gap-4">
 <div>
   <ul>
-    <li>Dos jugadores.</li>
-    <li>Información perfecta.</li>
     <li>Piezas blancas vs negras.</li>
   </ul>
 </div>
@@ -67,27 +63,26 @@ class: text-center
 <v-click>
 <div class="bg-blue-100 p-4 rounded text-blue-900">
   <h3 class="font-bold">Respuesta: PARCIAL</h3>
-  <p>Las opciones de movimiento son distintas para cada jugador dependiendo del color de sus piezas.</p>
+  <p>Cada jugador tiene piezas distintas.</p>
 </div>
 </v-click>
 </div>
 
 ---
 
-# Caso 2: El Gato (Tic-Tac-Toe)
+# Caso 2: El Gato
 
 <div class="grid grid-cols-2 gap-4">
 <div>
   <ul>
-    <li>Tablero de 3x3.</li>
-    <li>Poner X o O en espacios vacíos.</li>
+    <li>X vs O.</li>
   </ul>
 </div>
 
 <v-click>
 <div class="bg-blue-100 p-4 rounded text-blue-900">
   <h3 class="font-bold">Respuesta: PARCIAL</h3>
-  <p>Aunque las reglas de colocación son similares, el estado final y el objetivo (línea de X o línea de O) son distintos para cada jugador.</p>
+  <p>Aunque el tablero es compartido, los símbolos y objetivos son distintos.</p>
 </div>
 </v-click>
 </div>
@@ -99,55 +94,54 @@ class: text-center
 <div class="grid grid-cols-2 gap-4">
 <div>
   <ul>
-    <li>Hacer preguntas sobre personajes.</li>
-    <li>¿Tiene lentes? ¿Es rubio?</li>
+    <li>Cartas ocultas.</li>
   </ul>
 </div>
 
 <v-click>
 <div class="bg-red-100 p-4 rounded text-red-900">
-  <h3 class="font-bold">Respuesta: Información Imperfecta</h3>
-  <p>No conoces la carta de tu oponente. La teoría de juegos combinatorios no aplica directamente aquí.</p>
+  <h3 class="font-bold">Respuesta: No es Combinatorio</h3>
+  <p>Información imperfecta.</p>
 </div>
 </v-click>
 </div>
 
 ---
 
-# Caso 4: Nim de una pila
+# Caso 4: El Juego de la Resta (Contar hasta 21)
 
 <div class="grid grid-cols-2 gap-4">
 <div>
   <ul>
-    <li>Un montón de $N$ piedras.</li>
-    <li>Puedes quitar de 1 a $K$ piedras.</li>
+    <li>Dices uno o dos números siguientes.</li>
+    <li>Gana quien llega a 21.</li>
   </ul>
 </div>
 
 <v-click>
 <div class="bg-green-100 p-4 rounded text-green-900">
   <h3 class="font-bold">Respuesta: IMPARCIAL</h3>
-  <p>Cualquier jugador puede realizar exactamente los mismos movimientos desde un estado $N$ dado.</p>
+  <p>Las opciones (sumar 1 o 2) son idénticas para ambos.</p>
 </div>
 </v-click>
 </div>
 
 ---
 
-# Caso 5: Movimiento en un Grafo
+# Caso 5: Cram (Dominó sobre cuadrícula)
 
 <div class="grid grid-cols-2 gap-4">
 <div>
   <ul>
-    <li>Una ficha en un nodo de un DAG.</li>
-    <li>Mover la ficha a un nodo adyacente.</li>
+    <li>Colocar fichas de 1x2 en un tablero.</li>
+    <li>Pierde quien ya no puede poner una ficha.</li>
   </ul>
 </div>
 
 <v-click>
 <div class="bg-green-100 p-4 rounded text-green-900">
   <h3 class="font-bold">Respuesta: IMPARCIAL</h3>
-  <p>La estructura del grafo y las aristas disponibles son las mismas para ambos jugadores.</p>
+  <p>Cualquier jugador puede poner fichas en cualquier espacio disponible.</p>
 </div>
 </v-click>
 </div>
@@ -169,17 +163,17 @@ layout: two-cols
 
 # Reglas del Modelo Estándar
 
-* **Dos jugadores** que se alternan.
-* **Information perfecta**.
+* **Dos jugadores**.
+* **Información perfecta**.
 * **Juego finito**.
-* **Imparcialidad**: Movimientos independientes del turno.
+* **Imparcialidad**.
 
 ::right::
 
 <div class="mt-20 ml-8">
   <h3>Juego Normal vs Misère</h3>
   <br>
-  <p><b>Juego Normal:</b> El último jugador en mover <b>gana</b> (el que se queda sin movimientos pierde).</p>
+  <p><b>Juego Normal:</b> El último jugador en mover <b>gana</b>.</p>
   <br>
   <p><b>Misère:</b> El último en mover <b>pierde</b>.</p>
 </div>
@@ -190,9 +184,9 @@ transition: fade-out
 
 # Estados Ganadores (W) y Perdedores (L)
 
-- **Estado Terminal:** Es un estado **Perdedor (L)**. No tienes movimientos, por lo tanto, pierdes.
-- **Transición a L:** Si desde tu estado actual puedes mover a un estado L, tu estado es **Ganador (W)**.
-- **Transición a W:** Si *todos* tus movimientos posibles llevan a estados W, tu estado es **Perdedor (L)**.
+- **Estado Terminal:** Es un estado **Perdedor (L)**.
+- **Transición a L:** Si puedes mover a un estado L, tu estado es **Ganador (W)**.
+- **Transición a W:** Si *todos* tus movimientos llevan a estados W, tu estado es **Perdedor (L)**.
 
 <br>
 <div class="flex justify-center">
@@ -212,17 +206,15 @@ Un estado es **Perdedor (L)** si y solo si la suma XOR de todos los montones es 
 
 $$p_1 \oplus p_2 \oplus \dots \oplus p_n = 0$$
 
-Si el XOR es distinto de 0, el estado es **Ganador (W)**. Siempre existe un movimiento para dejar el XOR en 0 al rival.
+Si el XOR es distinto de 0, el estado es **Ganador (W)**.
 
 ---
 
 # Ejemplo: Nim con (3, 4, 5)
 
-¿Es un estado Ganador o Perdedor?
-
 <div class="grid grid-cols-2 gap-4 mt-10">
 <div>
-  <p>1. Representación binaria:</p>
+  <p>1. Binario:</p>
   <ul>
     <li>3 = <code>011</code>₂</li>
     <li>4 = <code>100</code>₂</li>
@@ -232,7 +224,7 @@ Si el XOR es distinto de 0, el estado es **Ganador (W)**. Siempre existe un movi
 
 <v-click>
 <div>
-  <p>2. Cálculo de la suma XOR:</p>
+  <p>2. Suma XOR:</p>
 
 ```text
   0 1 1 (3)
@@ -249,7 +241,7 @@ Si el XOR es distinto de 0, el estado es **Ganador (W)**. Siempre existe un movi
 
 <v-click>
 <div class="mt-8 p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800">
-  <b>Estrategia:</b> Para ganar, debemos dejar el XOR en 0. Reducir el montón de 3 a 1 (puesto que $3 \oplus 2 = 1$) deja el estado (1, 4, 5), cuya suma XOR es 0.
+  <b>Estrategia:</b> Dejar el XOR en 0. Si cambias el 3 por un 1, dejas (1, 4, 5) cuyo XOR es 0.
 </div>
 </v-click>
 
@@ -277,7 +269,6 @@ Ejemplo: MEX({0, 1, 3}) = 2.
 Si el juego se compone de varios sub-juegos independientes:
 1. Calcular el número de Grundy ($G$) de cada sub-juego.
 2. Aplicar XOR a todos los resultados.
-3. Si el XOR resultante es mayor a 0, el primer jugador tiene una estrategia ganadora.
 
 ---
 layout: default
