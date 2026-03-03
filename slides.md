@@ -321,6 +321,40 @@ Si el XOR es distinto de 0, el estado es <span class="text-green-600 font-black 
 layout: two-cols
 ---
 
+# ¿Optimización a <span class="text-primary">$O(1)$</span>?
+
+¿Cómo determinarías si este estado es <span class="text-green-600 font-bold italic underline">W</span> o <span class="text-red-600 font-bold italic underline">L</span> sin simular nada?
+
+<v-click>
+<div class="mt-10 p-6 bg-green-50 dark:bg-green-900/20 rounded-3xl border-4 border-green-200 shadow-xl shadow-green-100 dark:shadow-none">
+  <h3 class="font-black text-green-800 dark:text-green-300 uppercase mb-2 tracking-tighter">Patrón Encontrado:</h3>
+  <p class="text-3xl font-mono text-green-600 font-black">
+  
+  $G = N \pmod{K+1}$</p>
+  <p class="mt-4 text-[10px] font-black uppercase italic text-gray-500">
+    Si el residuo es 0, estás en un estado <span class="text-red-600 underline">Perdedor (L)</span>.
+  </p>
+</div>
+</v-click>
+
+::right::
+
+<div class="mt-10 p-6 bg-gray-50 dark:bg-gray-900 rounded-3xl border-2 border-dashed border-gray-300 ml-8">
+  <h3 class="font-black text-primary uppercase tracking-tighter mb-4 italic underline text-xl">El Problema:</h3>
+  <ul class="space-y-6 text-left font-bold text-lg">
+    <li>Una pila de <span class="text-primary text-2xl font-black">N</span> piedras.</li>
+    <li>Puedes tomar desde <span class="text-amber-600 underline text-2xl">1 hasta K</span> piedras.</li>
+    <li>¿Quién tiene la ventaja?</li>
+  </ul>
+  <p class="mt-12 text-[9px] uppercase font-black text-gray-400 tracking-widest animate-pulse">
+    TIP: Los estados se repiten cíclicamente cada K+1.
+  </p>
+</div>
+
+---
+layout: two-cols
+---
+
 # <span class="text-primary font-black italic underline">Teorema de Sprague-Grundy</span>
 
 Todo juego imparcial equivale a una pila de <span class="text-primary font-bold italic underline">Nim</span>.
