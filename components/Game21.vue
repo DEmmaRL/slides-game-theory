@@ -87,18 +87,8 @@ function reset() {
       </button>
     </div>
 
-    <!-- Visualizador de Progreso -->
+    <!-- Visualizador de Progreso (Removido) -->
     <div class="w-full space-y-2">
-      <div class="flex justify-between text-[10px] text-gray-400 font-mono uppercase">
-        <span>Progreso</span>
-        <span>21</span>
-      </div>
-      <div class="flex h-3 w-full bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-        <div 
-          class="h-full bg-blue-500 transition-all duration-500 ease-out"
-          :style="{ width: `${(total / 21) * 100}%` }"
-        ></div>
-      </div>
       <div class="flex flex-wrap gap-1 mt-2 justify-center">
         <span 
           v-for="i in 21" 
