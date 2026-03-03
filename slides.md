@@ -173,6 +173,42 @@ layout: two-cols
 </div>
 
 ---
+
+# Experimentemos 21
+
+Dos jugadores. En cada turno sumas **1** o **2** al total. Gana quien llegue a **21**.
+
+<div class="mt-8">
+  <Game21 />
+</div>
+
+---
+
+# Analizando un juego: Contar hasta 21
+
+Dices 1 o 2 números siguientes. Quien dice "21" gana.
+
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div>
+  <p>Trabajemos hacia atrás:</p>
+  <ul>
+    <li>Si dices <b>21</b>, ganas.</li>
+    <li>Para asegurar el 21, debes decir <b>18</b>.</li>
+    <li>Si tú dices 18, el rival dirá 19 o 20.</li>
+    <li>En cualquier caso, tú podrás decir 21.</li>
+  </ul>
+</div>
+
+<v-click>
+<div>
+  <p>La secuencia ganadora:</p>
+  <h2 class="text-center mt-10 text-blue-600">3, 6, 9, 12, 15, 18, 21</h2>
+  <p class="text-center text-sm mt-4 italic">Cualquier múltiplo de 3 es un estado donde el rival está "atrapado".</p>
+</div>
+</v-click>
+</div>
+
+---
 transition: fade-out
 ---
 
