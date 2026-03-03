@@ -363,17 +363,28 @@ Alice y Bob tienen una pila de $N$ piedras. Movimiento: Tomar de <span class="te
 layout: two-cols
 ---
 
-# Nim con <span class="text-primary font-black underline italic">múltiples</span> pilas
+# Nim con <span class="text-primary font-black underline italic text-left">múltiples</span> pilas
 
-¿Qué pasa si Alice y Bob tienen varias pilas, pero en cada una solo pueden tomar entre <span class="text-amber-600 underline">1 y $K_i$</span>?
+**Alice y Bob** juegan sobre un estado compuesto:
+
+* $N$ pilas con $S_1, S_2, \dots, S_n$ piedras.
+* **Movimiento:** Elegir **UNA** pila $i$ y quitar entre **1 y $K_i$** piedras. Se alternan empezando por Alice.
+* **Victoria:** El último en mover <span class="text-green-600 underline font-black">GANA</span>. El que no puede mover, <span class="text-red-600 underline font-black">PIERDE</span>.
 
 <v-click>
-<div class="mt-10 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-3xl border-4 border-blue-200 shadow-xl shadow-blue-100 dark:shadow-none">
-  <h3 class="font-black text-blue-800 dark:text-blue-300 uppercase mb-2 tracking-tighter italic underline text-left text-left">La Gran Pregunta:</h3>
-  <p class="text-lg font-bold text-left leading-tight text-left">
-    Si cada pila por separado es un <span class="text-primary font-black">$N \pmod{K+1}$</span>...
+<div class="mt-6 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-3xl border-4 border-blue-200 shadow-xl shadow-blue-100 dark:shadow-none">
+  <h3 class="font-black text-blue-800 dark:text-blue-300 uppercase mb-2 tracking-tighter italic underline text-left text-left text-left">La Gran Pregunta:</h3>
+  <p class="text-lg font-bold text-left leading-tight text-left text-left text-left">
+    Si cada pila por separado es un <span class="text-primary font-black">
+    
+$S_i \pmod{K_i+1}$
+    
+    
+    
+    
+  </span>
   </p>
-  <p class="mt-4 text-xl font-black text-green-600 text-left italic text-left">
+  <p class="mt-4 text-xl font-black text-green-600 text-left italic text-left text-left text-left">
     ¿Podemos simplemente hacerles XOR a esos resultados?
   </p>
 </div>
@@ -383,20 +394,19 @@ layout: two-cols
 
 <div class="mt-10 flex flex-col items-center gap-4 pl-8">
   <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border-2 border-gray-200 w-full text-center shadow-sm">
-    <p class="font-black text-[10px] uppercase text-gray-400 mb-2">Pila 1 ( K=3 )
-  </p>
+    <p class="font-black text-[10px] uppercase text-gray-400 mb-2 italic text-left">Pila 1: $S=5, K=3$</p>
     <div class="flex justify-center gap-1">
       <img src="/Rocky.png" class="w-6 h-6" v-for="i in 5" />
     </div>
   </div>
   <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border-2 border-gray-200 w-full text-center shadow-sm">
-    <p class="font-black text-[10px] uppercase text-gray-400 mb-2">Pila 2 (K=2)</p>
+    <p class="font-black text-[10px] uppercase text-gray-400 mb-2 italic text-left">Pila 2: $S=4, K=2$</p>
     <div class="flex justify-center gap-1">
       <img src="/Rocky.png" class="w-6 h-6" v-for="i in 4" />
     </div>
   </div>
   <div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-2xl border-2 border-gray-200 w-full text-center shadow-sm">
-    <p class="font-black text-[10px] uppercase text-gray-400 mb-2">Pila 3 (K=5)</p>
+    <p class="font-black text-[10px] uppercase text-gray-400 mb-2 italic text-left">Pila 3: $S=7, K=5$</p>
     <div class="flex justify-center gap-1">
       <img src="/Rocky.png" class="w-6 h-6" v-for="i in 7" />
     </div>
@@ -413,11 +423,11 @@ Cualquier juego imparcial es equivalente a una sola pila de <span class="text-pr
 
 **La función MEX (Minimum Excluded):**
 El menor entero no negativo que **no** está en un conjunto.
-Ejemplo: <span class="text-primary font-black italic underline text-left">MEX({0, 1, 3}) = 2</span>.
+Ejemplo: <span class="text-primary font-black italic underline text-left text-left">MEX({0, 1, 3}) = 2</span>.
 
 **Números de Grundy (G):**
-* Estado terminal: <span class="text-red-600 font-black underline italic text-left">G = 0</span>.
-* Otros estados: <span class="text-green-600 font-black underline italic text-left">G = MEX</span> de los valores Grundy de sus movimientos legales.
+* Estado terminal: <span class="text-red-600 font-black underline italic text-left text-left text-left text-left">G = 0</span>.
+* Otros estados: <span class="text-green-600 font-black underline italic text-left text-left text-left text-left">G = MEX</span> de los valores Grundy de sus movimientos legales.
 
 ::right::
 
@@ -426,7 +436,7 @@ Ejemplo: <span class="text-primary font-black italic underline text-left">MEX({0
 
 Si Alice y Bob juegan en varios tableros independientes:
 1. Calcular el <span class="text-primary font-black">Grundy ($G$)</span> de cada uno.
-2. Aplicar <span class="text-primary font-black underline italic text-left">XOR</span> a todos los resultados.
+2. Aplicar <span class="text-primary font-black underline italic text-left text-left text-left text-left">XOR</span> a todos los resultados.
 
 ---
 layout: default
