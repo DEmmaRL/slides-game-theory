@@ -278,7 +278,7 @@ Tienes $N$ montones de piedras. En tu turno, tomas cualquier cantidad ($>0$) de 
 ### <span class="text-primary font-black underline">Teorema de Bouton</span>
 Un estado es <span class="text-red-600 font-black italic underline text-2xl">Perdedor (L)</span> si y solo si la <span class="text-primary font-black underline italic">Suma XOR</span> de todos los montones es igual a 0.
 
-<div class="my-10 text-4xl font-mono p-6 bg-gray-100 rounded-2xl border-2 border-gray-200">
+<div class="my-10 text-4xl font-mono p-6 rounded-2xl border-2 border-gray-200">
   $p_1 \oplus p_2 \oplus \dots \oplus p_n = 0$
 </div>
 
@@ -299,16 +299,18 @@ Si el XOR es distinto de 0, el estado es <span class="text-green-600 font-black 
 </div>
 
 <v-click>
-<div class="p-6 bg-gray-900 rounded-3xl shadow-2xl">
-  <p class="font-black uppercase tracking-tighter text-gray-500 mb-4 text-left">2. Suma XOR:</p>
-<pre class="text-white font-mono text-xl text-left">
+<div class="p-6 bg-gray-900 dark:bg-black rounded-3xl shadow-2xl text-left">
+  <p class="font-black uppercase tracking-tighter text-gray-500 mb-4">2. Suma XOR:</p>
+
+```text
   0 1 1 (3)
   1 0 0 (4)
 ^ 1 0 1 (5)
 -----------
   0 1 0 (2)
-</pre>
-  <p class="text-green-500 font-black text-3xl mt-6 italic">XOR = 2. ¡GANAS!</p>
+```
+
+  <p class="text-green-500 font-black text-3xl mt-6 italic text-center">XOR = 2. ¡GANAS!</p>
 </div>
 </v-click>
 </div>
