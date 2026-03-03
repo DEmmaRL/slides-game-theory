@@ -174,7 +174,7 @@ layout: two-cols
 
 ---
 
-# Experimentemos 21
+# ¡A jugar! Contar hasta 21
 
 Dos jugadores. En cada turno sumas **1** o **2** al total. Gana quien llegue a **21**.
 
@@ -207,6 +207,65 @@ Dices 1 o 2 números siguientes. Quien dice "21" gana.
 </div>
 </v-click>
 </div>
+
+---
+
+# Variación: Nim de una sola pila
+
+Tienes **15** piedras. Puedes tomar **1, 2 o 3**. Gana quien tome la última piedra.
+
+<div class="mt-8">
+  <GameNimSingle />
+</div>
+
+---
+
+# Analizando Nim (1 pila)
+
+Si puedes tomar **1, 2 o 3** piedras y gana quien toma la última:
+
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div>
+  <p>Puntos de control:</p>
+  <ul>
+    <li>Para ganar (0 piedras), debes dejar al rival con **4**.</li>
+    <li>Si le dejas 4, él toma 1, 2 o 3...</li>
+    <li>Te deja 3, 2 o 1... y tú tomas todo.</li>
+  </ul>
+</div>
+
+<v-click>
+<div>
+  <p>Estrategia:</p>
+  <h2 class="text-center mt-10 text-amber-600">4, 8, 12, 16...</h2>
+  <p class="text-center text-sm mt-4 italic">Debes dejar al oponente en un múltiplo de $(K+1)$, donde $K$ es el máximo a tomar.</p>
+</div>
+</v-click>
+</div>
+
+---
+
+# Diferentes enfoques de resolución
+
+<div class="grid grid-cols-2 gap-8 mt-10">
+<div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl">
+  <h3 class="font-bold border-b border-blue-200 mb-2">Top-Down (Juego de 21)</h3>
+  <p class="text-sm">Partimos de un estado inicial (0) y buscamos alcanzar una meta (21).</p>
+  <p class="text-xs mt-2 italic text-gray-500">Es común en juegos de "carrera" hacia un objetivo.</p>
+</div>
+
+<div class="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl">
+  <h3 class="font-bold border-b border-amber-200 mb-2">Bottom-Up (Nim)</h3>
+  <p class="text-sm">Partimos de un estado "lleno" (15) y consumimos recursos hasta llegar al estado terminal (0).</p>
+  <p class="text-xs mt-2 italic text-gray-500">Es el enfoque estándar para analizar juegos combinatorios.</p>
+</div>
+</div>
+
+<v-click>
+<div class="mt-8 p-4 border-2 border-dashed border-gray-300 rounded-lg text-center">
+  <p><b>¿Hay diferencia?</b> Matemáticamente son **isomorfos**. Sumar hasta 21 es idéntico a restar de una pila de 21 hasta llegar a 0. El análisis de Sprague-Grundy siempre prefiere mirar hacia el <b>estado terminal</b>.</p>
+</div>
+</v-click>
 
 ---
 transition: fade-out
